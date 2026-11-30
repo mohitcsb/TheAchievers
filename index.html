@@ -92,7 +92,7 @@ mem:()=>{const q=(sel&&sel.q||'').toLowerCase(),f=sel&&sel.f||'all',L=D.l.filter
  +(sel&&sel.d?card(`<b>${esc(sel.id)}</b>`+sel.d.map(d=>`<div class="r"><span>${esc(d.date)} · ${TY[d.type]||d.type}</span><span>${tk(d.amount)} ${adm()?`<button class="btn btn-sm btn-outline-danger" data-del="${esc(d.id)}">Delete</button>`:''}</span></div>`).join('')||'No deposits.'):'')},
 adm:()=>{const t=D.todo,n=t.resets.length+t.late.length+t.alert.length;
  return card(`<b>To-do</b>`+(n?'':'<p class="mb-0">Nothing pending.</p>')
-  +t.resets.map(r=>row('Password reset: '+esc(r.name||r.mobile),`<button class="btn btn-sm btn-primary" data-rs="${esc(r.mobile)}">Reset</button>`)).join('')
+  +t.resets.map(r=>row('Password reset: '+esc(r.name||r.mobile),`<button class="btn btn-sm btn-primary" data-rs="${esc(r.id)}">Reset</button>`)).join('')
   +(t.late.length?row('Late this month',`<span class="bd">${t.late.length}</span>`)+t.late.map(m=>`<div class="r"><span class="wr">${esc(m.name)}<br><small class="bad">Due ${tk(m.due)} · Fine ${tk(m.fine)}</small></span><button class="btn btn-sm btn-outline-primary" data-pay="${esc(m.id)}">Record</button></div>`).join(''):'')
   +(t.alert.length?row('3-month due alerts',`<span class="bd">${t.alert.length}</span>`)+t.alert.map(m=>row(esc(m.name),tk(m.due))).join(''):''))
  +`<div class="g" style="grid-template-columns:1fr 1fr">${[['dep','Add deposit'],['expadd','Add expense'],['addm','Add member'],['waive','Waive'],['rate','Contribution rate'],['lists','Lists'],['cancel','Cancel / Reactivate'],['rpin','Reset password']].concat(own()?[['role','Roles'],['bk','Backup']]:[]).map(([k,v])=>`<div class="tile" data-v="${k}">${v}</div>`).join('')}</div>`},
@@ -144,7 +144,7 @@ document.addEventListener('click',async e=>{const g=s=>e.target.closest(s);
  const fc=g('[data-f]');if(fc){sel={...(sel||{}),f:fc.dataset.f};return go()}
  const m=g('.mr');if(m&&adm()){sel={...(sel||{}),id:m.dataset.id,d:await api('md',{memberId:m.dataset.id})};return go()}
  const d=g('[data-del]');if(d&&confirm('Delete this deposit?')){await api('deldep',{id:d.dataset.del});sel=null;await load();return go()}
- const rs=g('[data-rs]');if(rs){const mm=D.l.find(x=>x.mobile==rs.dataset.rs),p=prompt('New temporary password (min 6)');if(p&&mm){await api('rpin',{memberId:mm.id,pin:p});await load();go()}return}
+ const rs=g('[data-rs]');if(rs){const mm=D.l.find(x=>x.id==rs.dataset.rs),p=prompt('New temporary password (min 6)');if(p&&mm){await api('rpin',{memberId:mm.id,pin:p});await load();go()}return}
  const pay=g('[data-pay]');if(pay){view={f:'dep'};go();const f=$('form[data-a=dep]'),m2=D.l.find(x=>x.id==pay.dataset.pay);f.elements.mem.value=m2.id+' · '+m2.name;f.elements.mem.dispatchEvent(new Event('change',{bubbles:true}));return}
  const bk=g('[data-bk]');if(bk){bk.disabled=true;bk.textContent='Backing up…';try{await api('bkrun');alert('Backup completed')}catch(x){}return bkView()}
  const lh=g('[data-lh]');if(lh){const[k,n,h]=lh.dataset.lh.split('|');await api('lhide',{k,n,h:+h});return listsView()}

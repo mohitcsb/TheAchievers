@@ -1,57 +1,154 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Achievers</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1d1d1f">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
 <style>
 :root{--o:#ff7a1a;--k:#1d1d1f;--bg:#f7f4ef;--c:#fff;--m:#6b6b6b}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--k);padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Hind Siliguri",system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--k);padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom))}
 header{background:var(--k);color:#fff;padding:12px 16px}header b{font-size:18px}header span{color:var(--o);font-size:13px;margin-left:8px}
 main{padding:12px;max-width:640px;margin:auto}
 .c{background:var(--c);border-radius:10px;padding:12px;margin:0 0 12px;border:1px solid #e6e0d6}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.g div{background:var(--bg);border-radius:6px;padding:8px;font-weight:700}.g small{display:block;color:var(--m);font-weight:400}
-input,select,button{font:inherit;padding:10px;margin:4px 0;width:100%;border:1px solid #cfc8bc;border-radius:6px;background:#fff}
-button{background:var(--o);color:#fff;border:0;font-weight:700}button.x{background:#fff;color:#c0392b;border:1px solid #c0392b;width:auto;padding:2px 8px}
+:root{--bs-primary:#ff7a1a;--bs-primary-rgb:255,122,26;--bs-link-color:#ff7a1a}
+.btn-primary{--bs-btn-bg:#ff7a1a;--bs-btn-border-color:#ff7a1a;--bs-btn-hover-bg:#e66a10;--bs-btn-hover-border-color:#e66a10;--bs-btn-active-bg:#cc5c0d;--bs-btn-active-border-color:#cc5c0d;--bs-btn-disabled-bg:#ff7a1a;--bs-btn-disabled-border-color:#ff7a1a;--bs-btn-color:#fff;--bs-btn-hover-color:#fff;--bs-btn-active-color:#fff;--bs-btn-disabled-color:#fff;font-weight:700}
+.form-control:focus,.form-select:focus{border-color:var(--o);box-shadow:0 0 0 .2rem rgba(255,122,26,.25)}
+body.auth{background:#cfe6fb;min-height:100vh;padding-bottom:0}
+.lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px 0}
+.lg-card{position:relative;width:100%;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 40px rgba(30,90,170,.25);color:#14213d}
+.lg-top{position:relative;height:215px;background:linear-gradient(#9fcdf6,#d9ecfc)}
+.lg-top svg{position:absolute;inset:0;width:100%;height:100%}
+.lg-logo{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:86px;height:86px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,90,170,.28)}
+.lg-logo img{width:64px;height:64px;object-fit:contain}
+.lg-body{padding:4px 22px 22px}
+.lg h1{font-size:26px;font-weight:700;margin:0 0 2px}.lg p{color:#5b6b82;margin:0 0 16px}
+.lg-f{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cfd8e6;border-radius:12px;padding:0 14px;margin:0 0 12px;height:52px}
+.lg-f svg{flex:none;width:20px;height:20px;stroke:#3a4a63;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lg-f input{flex:1;min-width:0;background:transparent;border:0;color:#14213d;font-size:16px;outline:0;height:100%}
+.lg-f input::placeholder{color:#7b8aa3}
+.lg-f:focus-within{border-color:#1a73f0;box-shadow:0 0 0 3px rgba(26,115,240,.2)}
+.lg-f button{background:none;border:0;padding:4px;line-height:0}
+.lg-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:4px 0 16px}
+.lg-row label{display:flex;gap:8px;align-items:center;color:#14213d}.lg-row input{accent-color:#1a73f0;width:18px;height:18px}
+.lg-row a{color:#1a73f0;text-decoration:none}
+.lg-btn{width:100%;height:52px;border:0;border-radius:12px;color:#fff;font-weight:700;font-size:17px;background:linear-gradient(180deg,#2a86ff,#0a66e8)}
+.lg-btn:disabled{opacity:.7}
+.lg-lang{margin-top:14px;text-align:center;font-size:14px;color:#5b6b82}.lg-lang a{color:#5b6b82;text-decoration:none;padding:0 8px}.lg-lang a.on{color:#14213d;font-weight:700}
+body.auth header,body.auth nav{display:none}body.auth main{max-width:420px;padding:0 16px}
+.auth-wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0}
+.brand{text-align:center;color:#fff;margin-bottom:24px}.brand h1{font-size:28px;font-weight:700;margin:12px 0 2px}.brand p{color:var(--o);margin:0;letter-spacing:.5px}
+.mark{width:76px;height:76px;border-radius:22px;background:var(--o);color:#fff;font-weight:800;font-size:30px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(255,122,26,.35)}
+.auth-card{border:0;border-radius:18px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.auth-card .form-label{font-weight:600;font-size:14px;margin:12px 0 4px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--k);padding-bottom:env(safe-area-inset-bottom)}nav a{flex:1;text-align:center;padding:14px 4px;color:#cfcfcf;font-size:14px}nav a.on{color:var(--o);font-weight:700}
 .r{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #eee}.bad{color:#c0392b}.mr{cursor:pointer}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.chip{display:inline-block;border-radius:14px;padding:4px 12px;font-size:13px;background:#fff;color:#5b6b82;margin:0 6px 8px 0;border:0}.chip.on{background:#0a66e8;color:#fff}
+.bd{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px;margin-left:4px}
+.tile{background:#fff;border-radius:12px;padding:14px 6px;text-align:center;font-weight:600;font-size:14px;border:1px solid #e1e9f5}
+.st{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:5px}.wr{overflow-wrap:anywhere}
+#md{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}#md div{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:340px}
+header{display:flex;align-items:center;justify-content:space-between}header img{width:28px;height:28px;background:#fff;border-radius:8px;padding:2px;margin-right:8px}
 </style></head><body>
-<header><b>The Achievers</b><span>Trust the Process</span></header><main id="v"></main><nav id="n"></nav>
+<header><span><img src="logo-mark.png" alt=""><b>The Achievers</b></span><a href="#" id="bell" style="color:#fff;text-decoration:none"></a></header><main id="v"></main><div id="md"><div></div></div><nav id="n"></nav>
 <script>
-const API='https://script.google.com/macros/s/AKfycbxY0ZiAFUFfhbuqg4V0CVQ9zE8P7oJeASEsLw_EvFJ8MVp-Ykco_qVj42W6WRwe0A2C5Q/exec',L={M:'মাসিক',F:'জরিমানা',L:'এককালীন',O:'পূর্বের জমা',due:'বকেয়া',fine:'জরিমানা',member:'সদস্য',admin:'অ্যাডমিন',owner:'মূল অ্যাডমিন'};
-let tok=localStorage.tk||'',D=null,list=[],ex=[],tab='home',sel=null;
+const API='https://script.google.com/macros/s/AKfycbyoE8YZgCS0-nmjJ7V-4vdSK-Kxeaf_MlrBLPQcdnEVjFnFFmI58E9VUEAMuWk8LORA/exec',TY={M:'Monthly',P:'Partial',F:'Fine',L:'One-time',O:'Opening'};
+let tok=localStorage.tk||sessionStorage.tk||'',D=null,tab='home',view=null,sel=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),tk=n=>'৳'+(+n||0).toLocaleString('en-US');
+const clr=()=>{tok='';localStorage.removeItem('tk');sessionStorage.removeItem('tk');D=null},save=(t,r)=>{localStorage.removeItem('tk');sessionStorage.removeItem('tk');(r?localStorage:sessionStorage).tk=tok=t};
+const today=()=>new Date().toISOString().slice(0,10),adm=()=>D&&D.m.u.role!='member',own=()=>D&&D.m.u.role=='owner';
 async function api(a,p){try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({...p,a,t:tok})})).json();if(!r.ok)throw r.e;return r.d}
- catch(e){if(e=='session'){tok='';localStorage.tk='';D=null;go()}else alert(e);throw e}}
-const F=(a,b,fs)=>`<form class="c" data-a="${a}"><b>${b}</b>${fs.map(f=>{const[n,l,t,o]=f.split('|');
- return t=='m'?`<select name="${n}">${list.map(m=>`<option value="${esc(m.id)}">${esc(m.id+' '+m.name)}</option>`).join('')}</select>`
- :t=='s'?`<select name="${n}">${o.split(',').map(x=>`<option value="${x}">${L[x]||x}</option>`).join('')}</select>`
- :`<input name="${n}" placeholder="${l}" type="${t||'text'}" ${n=='date'?`value="${new Date().toISOString().slice(0,10)}"`:''} autocomplete="off">`}).join('')}<button>${b}</button></form>`;
-const row=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`;
+ catch(e){if(e=='session'){clr();go()}else alert(e);throw e}}
+const load=async()=>{const r=await api('init');D=r.m?{...r,m:r.m}:r;D.must=r.must;D.m=r.m};
+const row=(a,b)=>`<div class="r"><span>${a}</span><span class="wr" style="text-align:right">${b}</span></div>`;
+const card=h=>`<div class="c">${h}</div>`,inp=(n,l,t='text',v='')=>`<input class="form-control mb-2" name="${n}" placeholder="${l}" type="${t}" value="${v}" autocomplete="off">`;
+const sel_=(n,o,v)=>`<select class="form-select mb-2" name="${n}" data-k="${n}">${o.map(x=>Array.isArray(x)?`<option value="${x[0]}">${x[1]}</option>`:`<option>${esc(x)}</option>`).join('')}${v?'<option value="__add">+ Add new</option>':''}</select>`;
+const memIn=()=>`<input class="form-control mb-2" name="mem" list="ml" placeholder="Search member (name or ID)" autocomplete="off"><datalist id="ml">${D.l.filter(m=>m.status=='active').map(m=>`<option value="${esc(m.id+' · '+(m.name||''))}">`).join('')}</datalist><div id="mi" class="mb-2" style="font-size:12px"></div>`;
+const mOf=v=>D.l.find(m=>m.id==String(v||'').split(' ')[0]);
+const stat=m=>m.status=='cancelled'?['#9aa7bb','Cancelled']:m.c.due==0?['#22a559','Paid']:m.c.fine>0?['#e5484d','Late']:['#f2c200','Partial'];
+function ask(html,fn){const m=$('#md');m.firstElementChild.innerHTML=`<b>Confirm</b><div class="my-2">${html}</div><div class="d-flex gap-2"><button class="btn btn-outline-secondary w-50" id="no">Edit</button><button class="btn btn-primary w-50" id="yes">Confirm</button></div>`;m.style.display='flex';$('#no').onclick=()=>m.style.display='none';$('#yes').onclick=async()=>{$('#yes').disabled=true;try{await fn()}catch(e){}m.style.display='none'}}
+const F=(a,t,body)=>`<form class="c" data-a="${a}"><b>${t}</b><div class="mt-2">${body}</div><button class="btn btn-primary w-100">${t}</button></form>`;
+const back=`<a href="#" data-t="adm" class="d-block mb-2" style="text-decoration:none">‹ Admin</a>`;
+const forms={
+ dep:()=>F('dep','Add deposit',memIn()+sel_('type',Object.entries(TY).map(([k,v])=>[k,v]))+inp('amount','Amount (৳)','number')+inp('date','','date',today())+sel_('method',D.methods,1)+inp('note','Note (optional)')),
+ expadd:()=>F('expadd','Add expense',sel_('cat',D.cats,1)+inp('amount','Amount (৳)','number')+inp('date','','date',today())+inp('note','Note (required for Other)')),
+ waive:()=>F('waive','Waive',memIn()+sel_('kind',[['fine','Fine'],['due','Due']])+inp('amount','Amount (৳)','number')+inp('note','Reason (required)')),
+ addm:()=>F('addm','Add member',inp('mobile','Mobile (11 digits)','tel')+inp('pin','Starting password (min 6)')+inp('joined','','date',today())+inp('name','Name (optional)')),
+ rate:()=>`<div class="c">Current rate: <b>${D.rate?tk(D.rate)+' / month':'not set yet'}</b></div>`+F('rate',D.rate?'Change rate':'Set the first rate',inp('from','Effective from','month',today().slice(0,7))+inp('amt','Monthly amount (৳)','number')),
+ role:()=>F('role','Roles',memIn()+sel_('role',[['admin','Make admin'],['member','Make member']])),
+ cancel:()=>F('cancel','Cancel member',memIn()+inp('date','','date',today()))+F('react','Reactivate',memIn()),
+ rpin:()=>F('rpin','Reset password',memIn()+inp('pin','New temporary password (min 6)'))};
 const pg={
-home:()=>{const c=D.c,f=D.fund;return `<div class="c"><b>${esc(D.u.name)}</b> (${esc(D.u.id)})<div class="g"><div><small>মোট জমা</small>${tk(c.saved)}</div><div><small>বকেয়া</small><span class="${c.due?'bad':''}">${tk(c.due)}</span></div><div><small>জরিমানা</small>${tk(c.fine)}</div><div><small>অগ্রিম</small>${tk(c.adv)}</div></div></div>
- <div class="c"><b>সমিতির তহবিল</b><div class="g"><div><small>মূল টাকা</small>${tk(f.principal)}</div><div><small>জরিমানা</small>${tk(f.fines)}</div><div><small>খরচ</small>${tk(f.exp)}</div><div><small>ব্যালেন্স</small>${tk(f.bal)}</div></div></div>
- <div class="c"><b>সাম্প্রতিক খরচ</b>${ex.map(e=>row(esc(e.date+' '+e.cat),tk(e.amount))).join('')||'<p>কোনো খরচ নেই।</p>'}</div>`},
-mine:()=>`<div class="c"><b>আমার জমা</b>${D.dep.map(d=>row(esc(d.date)+' · '+L[d.type],tk(d.amount))).join('')||'<p>এখনও কোনো জমা নেই।</p>'}</div>`
- +F('profile','তথ্য সংরক্ষণ',['name|নাম','father|বাবার নাম','mother|মায়ের নাম','dob|জন্মতারিখ|date','address|ঠিকানা'])+F('pin','PIN বদলান',['old|পুরনো PIN|password','pin|নতুন ৬ ডিজিট PIN|password'])
- +`<button onclick="tok='';localStorage.tk='';D=null;go()">লগআউট</button>`,
-mem:()=>`<div class="c"><b>সদস্য তালিকা</b>${list.map(m=>`<div class="r mr" data-id="${esc(m.id)}"><span>${esc(m.id+' '+m.name)}${m.status=='cancelled'?' (বাতিল)':''}${m.c.alert?' ⚠':''}</span><span>${tk(m.c.saved)}${m.c.due?` <span class="bad">বকেয়া ${tk(m.c.due)}</span>`:''}${m.c.fine?` <span class="bad">জরিমানা ${tk(m.c.fine)}</span>`:''}</span></div>`).join('')}</div>`
- +(sel?`<div class="c"><b>${esc(sel.id)} এর জমা</b>${sel.d.map(d=>`<div class="r"><span>${esc(d.date)} · ${L[d.type]}</span><span>${tk(d.amount)} <button class="x" data-del="${esc(d.id)}">মুছুন</button></span></div>`).join('')||'<p>কিছু নেই।</p>'}</div>`:''),
-adm:()=>F('dep','জমা এন্ট্রি',['memberId||m','type||s|M,F,L,O','amount|টাকা|number','date||date','method|পদ্ধতি (ব্যাংক/bKash/Nagad)','note|নোট'])
- +F('expadd','খরচ এন্ট্রি',['cat|খাত','amount|টাকা|number','date||date','note|নোট'])
- +F('waive','মাফ করুন',['memberId||m','kind||s|due,fine','amount|টাকা|number','note|কারণ'])
- +F('addm','সদস্য যোগ',['id|আইডি (ফাঁকা = স্বয়ংক্রিয়)','name|নাম','father|বাবার নাম','mother|মায়ের নাম','mobile|মোবাইল (১১ ডিজিট)|tel','dob|জন্মতারিখ|date','address|ঠিকানা','joined|যোগদানের তারিখ|date','pin|প্রাথমিক PIN (৬ ডিজিট)'])
- +F('rate','চাঁদার হার',['from|কোন মাস থেকে (YYYY-MM)','amt|মাসিক টাকা|number'])
- +F('cancel','সদস্য বাতিল',['memberId||m','date||date'])+F('react','আবার চালু',['memberId||m'])+F('rpin','PIN রিসেট',['memberId||m','pin|নতুন PIN (৬ ডিজিট)'])
- +(D.u.role=='owner'?F('role','ভূমিকা',['memberId||m','role||s|member,admin']):''),
-log:()=>`<div class="c"><b>লগ</b>${(sel&&sel.log||[]).map(l=>`<div class="r"><span>${esc(l.ts.slice(0,16))} ${esc(l.by)} ${esc(l.action)}</span></div><small>${esc(l.detail.slice(0,160))}</small>`).join('')}</div>`};
+home:()=>{const c=D.m.c,f=D.m.fund,u=D.m.u;return card(`<b class="wr">${esc(u.name||u.mobile)}</b> (${esc(u.id)}) <span class="badge" style="background:#d9f5e3;color:#146c3a">${u.status}</span><div class="g"><div><small>Total savings</small>${tk(c.saved)}</div><div><small>Due</small><span class="${c.due?'bad':''}">${tk(c.due)}</span></div><div><small>Fine</small>${tk(c.fine)}</div><div><small>Advance</small>${tk(c.adv)}</div></div>`)
+ +card(`<b>${D.paid} of ${D.total} members paid this month</b><div style="height:8px;background:#e6edf7;border-radius:4px;margin-top:8px"><div style="height:8px;width:${D.total?D.paid/D.total*100:0}%;background:#22a559;border-radius:4px"></div></div>`)
+ +card(`<b>The Achievers Fund</b><div class="g"><div><small>Principal</small>${tk(f.principal)}</div><div><small>Fines</small>${tk(f.fines)}</div><div><small>Expenses</small>${tk(f.exp)}</div><div><small>Balance</small>${tk(f.bal)}</div></div>`)
+ +card(`<b>Recent expenses</b>${D.e.slice(0,5).map(e=>row(esc(e.date+' · '+e.cat),tk(e.amount))).join('')||'<p class="mb-0">None yet.</p>'}`)},
+mine:()=>{const u=D.m.u;return card(`<b>${esc(u.name)}</b> ${esc(u.id)}`+row('Mobile',esc(u.mobile))+row('Date of birth',esc(u.dob||'-'))+row('Father',esc(u.father||'-'))+row('Mother',esc(u.mother||'-'))+row('Address',esc(u.address||'-'))+row('Joined',esc(u.joined)))
+ +F('profile','Update my details',inp('name','Name')+inp('father',"Father's name")+inp('mother',"Mother's name")+inp('dob','','date')+inp('address','Address'))
+ +card(`<b>My deposits</b>${D.m.dep.map(d=>row(esc(d.date)+' · '+(d.type=='M'?'Monthly':TY[d.type]),tk(d.amount))).join('')||'<p class="mb-0">None yet.</p>'}`)
+ +F('pin','Change password',inp('old','Current password','password')+inp('pin','New password (min 6)','password'))
+ +`<button class="btn btn-outline-dark w-100" id="out">Log out</button>`},
+mem:()=>{const q=(sel&&sel.q||'').toLowerCase(),f=sel&&sel.f||'all',L=D.l.filter(m=>(m.id+m.name).toLowerCase().includes(q)&&(f=='all'||(f=='paid'?m.c.due==0:m.c.due>0)));
+ return `<input class="form-control mb-2" id="sq" placeholder="Search name or ID" value="${esc(q)}">`+['all','paid','due'].map(x=>`<button class="chip ${f==x?'on':''}" data-f="${x}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')
+ +card(L.map(m=>{const s=stat(m);return `<div class="r mr" data-id="${esc(m.id)}"><span class="wr"><span class="st" style="background:${s[0]}"></span><b>${esc(m.name||'(no name)')}</b> <small>${esc(m.id)} · ${s[1]}${m.c.alert&&adm()?' ⚠':''}</small>${m.c.due?`<br><small class="bad">Due ${tk(m.c.due)}${m.c.fine?' · Fine '+tk(m.c.fine):''}</small>`:''}</span><span>${tk(m.c.saved)}</span></div>`}).join('')||'No members found.')
+ +(sel&&sel.d?card(`<b>${esc(sel.id)}</b>`+sel.d.map(d=>`<div class="r"><span>${esc(d.date)} · ${TY[d.type]||d.type}</span><span>${tk(d.amount)} ${adm()?`<button class="btn btn-sm btn-outline-danger" data-del="${esc(d.id)}">Delete</button>`:''}</span></div>`).join('')||'No deposits.'):'')},
+adm:()=>{const t=D.todo,n=t.resets.length+t.late.length+t.alert.length;
+ return card(`<b>To-do</b>`+(n?'':'<p class="mb-0">Nothing pending.</p>')
+  +t.resets.map(r=>row('Password reset: '+esc(r.name||r.mobile),`<button class="btn btn-sm btn-primary" data-rs="${esc(r.mobile)}">Reset</button>`)).join('')
+  +(t.late.length?row('Late this month',`<span class="bd">${t.late.length}</span>`)+t.late.map(m=>`<div class="r"><span class="wr">${esc(m.name)}<br><small class="bad">Due ${tk(m.due)} · Fine ${tk(m.fine)}</small></span><button class="btn btn-sm btn-outline-primary" data-pay="${esc(m.id)}">Record</button></div>`).join(''):'')
+  +(t.alert.length?row('3-month due alerts',`<span class="bd">${t.alert.length}</span>`)+t.alert.map(m=>row(esc(m.name),tk(m.due))).join(''):''))
+ +`<div class="g" style="grid-template-columns:1fr 1fr">${[['dep','Add deposit'],['expadd','Add expense'],['addm','Add member'],['waive','Waive'],['rate','Contribution rate'],['lists','Lists'],['cancel','Cancel / Reactivate'],['rpin','Reset password']].concat(own()?[['role','Roles'],['bk','Backup']]:[]).map(([k,v])=>`<div class="tile" data-v="${k}">${v}</div>`).join('')}</div>`},
+bell:()=>card('<b>Notifications</b>'+(view&&view.n||[]).map(n=>`<div class="r" style="${n.read?'':'font-weight:700'}"><span class="wr">${esc(n.text)}<br><small style="color:#7b8aa3">${esc(n.ts.slice(0,10))}</small></span></div>`).join('')||'<p class="mb-0">No notifications.</p>'),
+log:()=>card('<b>Log</b>'+(view&&view.log||[]).map(l=>`<div class="r"><span class="wr"><small>${esc(l.ts.slice(0,16))}</small> ${esc(l.by)} · ${esc(l.action)}<br><small>${esc(String(l.detail).slice(0,140))}</small></span></div>`).join(''))};
+function lg(){document.body.classList.add('auth');$('#n').innerHTML='';$('#v').innerHTML=`<div class="lg"><form class="lg-card" data-a="login"><div class="lg-top"><svg viewBox="0 0 400 253" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><ellipse cx="62" cy="52" rx="34" ry="11" fill="#fff" opacity=".85"/><ellipse cx="345" cy="46" rx="28" ry="9" fill="#fff" opacity=".8"/><path d="M0 190L72 100 200 208 330 88 400 180V253H0z" fill="#5b9fea"/><path d="M0 222L78 168 150 212 200 218 250 212 322 160 400 214V253H0z" fill="#2f6fcf"/><path d="M30 226l9-30 9 30zM54 228l8-24 8 24zM338 226l9-30 9 30z" fill="#1d4f9c"/><path d="M0 253v-26Q200 198 400 227v26z" fill="#fff"/></svg><div class="lg-logo" style="top:62px"><img src="logo-mark.png" alt="The Achievers"></div></div><div class="lg-body"><h1>User login</h1><p>Sign in to your account</p>
+ <label class="lg-f"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><input name="mobile" type="tel" inputmode="numeric" maxlength="11" placeholder="Mobile number" autocomplete="username" required></label>
+ <label class="lg-f"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><input id="pf" name="pin" type="password" placeholder="Password / PIN" autocomplete="current-password" required><button type="button" id="eye" aria-label="show"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button></label>
+ <div class="lg-row"><label><input type="checkbox" name="rem" checked>Remember me</label><a href="#" id="fg">Forgot password?</a></div><button class="lg-btn">Login</button></div></form></div>`}
 function go(t){
- if(!D){$('#n').innerHTML='';$('#v').innerHTML=`<form class="c" data-a="login"><b>লগইন</b><input name="mobile" type="tel" placeholder="মোবাইল নম্বর" autocomplete="username"><input name="pin" type="password" inputmode="numeric" placeholder="৬ ডিজিট PIN" autocomplete="current-password"><button>লগইন</button></form>`;return}
- if(t)tab=t;const r=D.u.role,tabs=[['home','হোম'],['mine','আমার'],['mem','সদস্য']];if(r!='member')tabs.push(['adm','অ্যাডমিন']);if(r=='owner')tabs.push(['log','লগ']);
- $('#n').innerHTML=tabs.map(([k,n])=>`<a href="#" data-t="${k}" class="${k==tab?'on':''}">${n}</a>`).join('');$('#v').innerHTML=pg[tab]()}
-async function load(){const r=await api('init');D=r.m;list=r.l;ex=r.e}
-document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,a=f.dataset.a,o=Object.fromEntries(new FormData(f));
- if(a=='login'){const r=await api('login',o);tok=r.t;localStorage.tk=tok}else{await api(a,o);f.reset()}await load();go()});
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-t]'),m=e.target.closest('.mr'),d=e.target.closest('[data-del]');
- if(t){e.preventDefault();sel=null;if(t.dataset.t=='log')sel={log:await api('log')};go(t.dataset.t)}
- else if(d){if(confirm('এন্ট্রিটি মুছবেন?')){await api('deldep',{id:d.dataset.del});sel=null;await load();go()}}
- else if(m&&D.u.role!='member'){sel={id:m.dataset.id,d:await api('md',{memberId:m.dataset.id})};go()}});
+ document.body.classList.toggle('auth',!D);if(!D)return lg();
+ if(D.must){$('#n').innerHTML='';$('#bell').innerHTML='';$('#v').innerHTML=card('<b>Welcome! Please set your own password to continue.</b>')+F('pin','Set my password',inp('old','Starting password','password')+inp('pin','New password (min 6)','password')+inp('pin2','Repeat new password','password'));return}
+ if(t){tab=t;view=null;sel=null}
+ $('#bell').innerHTML=`🔔${D.n?`<span class="bd">${D.n}</span>`:''}`;
+ const tabs=[['home','Home'],['mine','Profile'],['mem','Members']];if(adm())tabs.push(['adm','Admin']);if(own())tabs.push(['log','Log']);
+ const todo=D.todo?D.todo.resets.length+D.todo.late.length+D.todo.alert.length:0;
+ $('#n').innerHTML=tabs.map(([k,n])=>`<a href="#" data-t="${k}" class="${k==tab?'on':''}">${n}${k=='adm'&&todo?`<span class="bd">${todo}</span>`:''}</a>`).join('');
+ $('#v').innerHTML=view&&view.f?back+(view.f=='lists'?view.h:forms[view.f]()):pg[tab]()}
+async function bkView(){const r=await api('bkget'),l=r.last;
+ view={f:'lists',h:card(`<b>Backup</b><p class="mb-1">Last backup: ${l?(l.ok?'<span style="color:#146c3a">Success</span> · '+esc(l.at.slice(0,10)):'<span class="bad">Failed</span> · '+esc(l.err||'')):'none yet'}</p><small>Runs automatically once a month between the 11th and 15th. Keeps the last 12.</small>`)
+ +F('bkset','Save backup folder',inp('link','Backup folder link',  'text',esc(r.folder)))+`<button class="btn btn-outline-primary w-100 mb-2" data-bk="1">Back up now</button>`};go()}
+async function listsView(){const r=await api('lists');const blk=(k,t,a)=>card(`<b>${t}</b>`+a.map(i=>`<div class="r"><span>${esc(i.n)}</span>${i.n=='Other'?'<small>Always shown</small>':`<button class="btn btn-sm btn-outline-secondary" data-lh="${k}|${esc(i.n)}|${i.h?0:1}">${i.h?'Show':'Hide'}</button>`}</div>`).join('')+`<button class="btn btn-sm btn-outline-primary mt-2" data-la="${k}">+ Add</button>`);
+ view={f:'lists',h:blk('cats','Expense categories',r.cats)+blk('methods','Payment methods',r.methods)};go()}
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,a=f.dataset.a,o=Object.fromEntries(new FormData(f)),b=f.querySelector('button:not([type=button])'),bt=b.textContent;
+ const done=async()=>{await load();view=null;f.reset();go()};
+ const run=async(p)=>{b.disabled=true;b.innerHTML='<span class="spinner-border spinner-border-sm me-2"></span>Please wait…';try{await p()}catch(x){}finally{b.disabled=false;b.textContent=bt}};
+ if(a=='login')return run(async()=>{const r=await api('login',o);save(r.t,o.rem);await load();go('home')});
+ if(a=='pin'){if(o.pin2!==undefined&&o.pin!==o.pin2)return alert('Passwords do not match');return run(async()=>{const r=await api('pin',o);save(r.t,true);await done()})}
+ const m=mOf(o.mem);if('mem' in o){if(!m)return alert('Please choose a member from the list');o.memberId=m.id}
+ if(a=='dep'){const t=o.type;o.type=t=='P'?'M':t;if(!(+o.amount>0))return alert('Enter an amount');
+  return ask(`${esc(m.name)} (${m.id})<br>${TY[t]} · <b>${tk(o.amount)}</b> · ${esc(o.method)}<br>${o.date}`,()=>run(async()=>{await api('dep',o);await done()}))}
+ if(a=='waive')return ask(`${esc(m.name)}: waive <b>${tk(o.amount)}</b> ${o.kind}<br>${esc(o.note)}<br><small>A waived amount is not added to savings.</small>`,()=>run(async()=>{await api('waive',o);await done()}));
+ if(a=='expadd')return ask(`${esc(o.cat)} · <b>${tk(o.amount)}</b><br>${o.date}`,()=>run(async()=>{await api('expadd',o);await done()}));
+ run(async()=>{await api(a,o);await done()})});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.k&&t.value=='__add'){const n=prompt('New name');t.selectedIndex=0;if(n){await api('ladd',{k:t.dataset.k=='cat'?'cats':'methods',n});await load();go()}return}
+ const f=t.form;if(!f||f.dataset.a!='dep'&&f.dataset.a!='waive'&&t.name!='mem')return;const m=mOf(f.elements.mem&&f.elements.mem.value),i=$('#mi');
+ if(t.name=='mem'&&i)i.innerHTML=m?`<span class="bad">Due ${tk(m.c.due)} · Fine ${tk(m.c.fine)}</span>`:'';
+ if(f.dataset.a=='dep'&&m){const ty=f.elements.type.value,am=f.elements.amount;am.value=ty=='M'?D.rate:ty=='F'?m.c.fine:am.value}
+ if(f.dataset.a=='waive'&&m)f.elements.amount.value=m.c[f.elements.kind.value]});
+document.addEventListener('input',e=>{if(e.target.id=='sq'){sel={...(sel||{}),q:e.target.value};const p=e.target.selectionStart;go();const s=$('#sq');s.focus();s.setSelectionRange(p,p)}});
+document.addEventListener('click',async e=>{const g=s=>e.target.closest(s);
+ if(g('#eye')){const p=$('#pf');p.type=p.type=='password'?'text':'password';return}
+ if(g('#fg')){e.preventDefault();const m=prompt('Enter your mobile number');if(m){await api('forgot',{mobile:m});alert('Request sent. An admin will help you reset it.')}return}
+ if(g('#out')){clr();return go()}
+ if(g('#bell')){e.preventDefault();tab='bell';view={n:await api('notes')};await api('readall');D.n=0;return go()}
+ const t=g('[data-t]');if(t){e.preventDefault();if(t.dataset.t=='log'){view={log:await api('log')};tab='log';return go()}return go(t.dataset.t)}
+ const v=g('[data-v]');if(v){if(v.dataset.v=='lists')return listsView();if(v.dataset.v=='bk')return bkView();view={f:v.dataset.v};return go()}
+ const fc=g('[data-f]');if(fc){sel={...(sel||{}),f:fc.dataset.f};return go()}
+ const m=g('.mr');if(m&&adm()){sel={...(sel||{}),id:m.dataset.id,d:await api('md',{memberId:m.dataset.id})};return go()}
+ const d=g('[data-del]');if(d&&confirm('Delete this deposit?')){await api('deldep',{id:d.dataset.del});sel=null;await load();return go()}
+ const rs=g('[data-rs]');if(rs){const mm=D.l.find(x=>x.mobile==rs.dataset.rs),p=prompt('New temporary password (min 6)');if(p&&mm){await api('rpin',{memberId:mm.id,pin:p});await load();go()}return}
+ const pay=g('[data-pay]');if(pay){view={f:'dep'};go();const f=$('form[data-a=dep]'),m2=D.l.find(x=>x.id==pay.dataset.pay);f.elements.mem.value=m2.id+' · '+m2.name;f.elements.mem.dispatchEvent(new Event('change',{bubbles:true}));return}
+ const bk=g('[data-bk]');if(bk){bk.disabled=true;bk.textContent='Backing up…';try{await api('bkrun');alert('Backup completed')}catch(x){}return bkView()}
+ const lh=g('[data-lh]');if(lh){const[k,n,h]=lh.dataset.lh.split('|');await api('lhide',{k,n,h:+h});return listsView()}
+ const la=g('[data-la]');if(la){const n=prompt('New name');if(n){await api('ladd',{k:la.dataset.la,n});await load();return listsView()}}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 (async()=>{if(tok){try{await load()}catch{}}go('home')})();
 </script></body></html>
